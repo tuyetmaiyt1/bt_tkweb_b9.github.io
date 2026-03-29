@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bai tap thiet ke Web</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #acb6e5);
+        text-align: center;
+        padding-top: 80px;
+      }
+      h2 {
+        color: #333;
+      }
+      #result {
+        margin: 20px auto;
+        padding: 20px;
+        width: 400px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      b {
+        color: #4a6cf7;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Thong tin sinh vien</h2>
+    <p id="result"></p>
+    <script>
+      let fullName = "Trinh Thi Tuyet Mai";
+      let studentId = "26a4041712";
+      let parts = fullName.split(" ");
+      let firstName = parts[parts.length - 1];
+      let lastName = parts[0];
+      let middleName = parts.slice(1, parts.length - 1).join("");
+      let initials = lastName[0] + middleName[0];
+      let email = firstName + initials + "." + studentId + "@hvnh.edu.vn";
+      let coursePeriod = studentId.substring(0, 2);
+      let faculty = studentId.substring(2, 6);
+      let last4 = studentId.slice(-4);
+      let sum = 0;
+      for (let i = 0; i < last4.length; i++) {
+        sum += parseInt(last4[i]);
+      }
+      let output = `<b>Email:</b> ${email} <br><br>
+        Xin chao ${fullName}, ban la sinh vien khoa ${coursePeriod}, 
+        khoa ${faculty}, tong 4 so cuoi trong ma sinh vien la ${sum}`;
+      document.getElementById("result").innerHTML = output;
+    </script>
+  </body>
+</html>
